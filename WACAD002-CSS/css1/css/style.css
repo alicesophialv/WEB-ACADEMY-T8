@@ -1,0 +1,10 @@
+p {
+    background-color: blueviolet;
+    color: aliceblue;
+    padding: 20px;
+    font-size: 30pt;
+    border-width: 25px;
+    border-style: solid;
+    border-color: pink;
+    border-radius: 80px 20px 80px 20px;
+}
