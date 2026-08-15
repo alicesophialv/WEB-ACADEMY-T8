@@ -7,4 +7,5 @@ p {
     border-style: solid;
     border-color: pink;
     border-radius: 80px 20px 80px 20px;
+    text-align: center;
 }
