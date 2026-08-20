@@ -1,2 +1,0 @@
-Praticando GIT
-Linha adicionada pela branch dev
