@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Bouncing balls</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <h1>bouncing balls</h1>
+    <div class="controls">
+        <div class="input-group">
+            <label for="color">Escolha uma cor</label>
+            <input type="color" id="color" value="#3498db">
+        </div>
+
+        <div class="input-group">
+            <label for="shape">Escolha a forma</label>
+            <select id="shape">
+                <option value="circle">Círculo</option>
+                <option value="square">Quadrado</option>
+                <option value="triangle">Triângulo</option>
+            </select>
+        </div>
+    </div>
+
+    <canvas></canvas>
+
+    <script src="main.js"></script>
+    </body>
+</html>
