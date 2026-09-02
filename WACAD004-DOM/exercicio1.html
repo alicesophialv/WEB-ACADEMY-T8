@@ -28,14 +28,16 @@
       </div>
 
       <script>
+        const itens = document.getElementsByClassName("produto-comprado")
         const subtotal = document.getElementById("valor-subtotal");
         const frete = document.getElementById("valor-frete");
 
+        const qtdeItens = itens.length;
         const valorSubtotal = parseFloat(subtotal.value);
         const valorFrete = parseFloat(frete.value);
-
         const custoTotal = valorSubtotal + valorFrete;
 
+        console.log("Quantidade de itens na caixa: " + qtdeItens);
         console.log("Subtotal: " + valorSubtotal);
         console.log("Frete: " + valorFrete);
         console.log("Total a pagar: R$ " + custoTotal);
