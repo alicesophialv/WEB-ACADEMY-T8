@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho de Compra</title>
+  </head>  
+    <body>
+      <div id="resumo-carrinho">
+        <h2>Fechamento do Pedido</h2>
+        
+        <!-- Valores que o JS precisa ler -->
+        <label>Subtotal dos Produtos (R$):</label>
+        <input type="number" id="valor-subtotal" value="150.00">
+        <br><br>
+
+        <label>Valor do Frete (R$):</label>
+        <input type="number" id="valor-frete" value="25.50">
+        <br><br>
+
+        <!-- Lista para ser contada -->
+        <h3>Itens na sua caixa:</h3>
+        <ul id="lista-produtos">
+          <li class="produto-comprado">Camiseta Básica Preta</li>
+          <li class="produto-comprado">Calça Jeans Tradicional</li>
+          <li class="produto-comprado">Par de Meias Brancas</li>
+        </ul>
+      </div>
+
+      <script>
+        const subtotal = document.getElementById("valor-subtotal");
+        const frete = document.getElementById("valor-frete");
+
+        const valorSubtotal = parseFloat(subtotal.value);
+        const valorFrete = parseFloat(frete.value);
+
+        const custoTotal = valorSubtotal + valorFrete;
+
+        console.log("Subtotal: " + valorSubtotal);
+        console.log("Frete: " + valorFrete);
+        console.log("Total a pagar: R$ " + custoTotal);
+      </script>
+    </body>
+</html>
