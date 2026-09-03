@@ -62,5 +62,25 @@
         </div>
 
     </div>
+    <script>
+        // Item 1 - Substituindo a classe "card-desatualizado" por "card-sucesso"
+        const cardsDesatualizados = document.querySelectorAll(".card-desatualizado");
+        for (let i = 0; i < cardsDesatualizados.length; i++) {
+            cardsDesatualizados[i].classList.remove("card-desatualizado");
+            cardsDesatualizados[i].classList.add("card-sucesso");
+        }
+
+        // Item 2 - Atualizando a cor de fundo (backgroundColor) dos cards urgentes
+        const cardsUrgentes = document.querySelectorAll(".card-urgente");
+        for (let i = 0; i < cardsUrgentes.length; i++) {
+            cardsUrgentes[i].style.setProperty("background-color", "#f8d7da");
+        }
+
+        // Item 3 - Colocando os textos de status em negrito via atributo style
+        const statusTextos = document.querySelectorAll(".card-tarefa span");
+        for (let i = 0; i < statusTextos.length; i++) {
+            statusTextos[i].style.setProperty("font-weight", "bold");
+        }
+    </script>
 </body>
 </html>
