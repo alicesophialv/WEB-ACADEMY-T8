@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista de Tarefas</title>
+  </head>
+  <body>
+    <div id="organizador">
+      <h3>Tarefas Pendentes:</h3>
+      <ul id="lista-pendentes">
+        <li id="tarefa-carro">Lavar o carro</li>
+        <li id="tarefa-js">Estudar JavaScript</li>
+        <li id="tarefa-livro">Ler livro</li>
+        <li id="tarefa-roupas">Dobrar as roupas</li>
+      </ul>
+
+      <h3>Tarefas Concluídas:</h3>
+      <ul id="lista-concluidas">
+        <li>Fazer compras</li>
+      </ul>
+    </div>
+    <script>
+        // Item 1 - Apagando a tarefa "Lavar o carro"
+        document.getElementById("tarefa-carro").remove();
+
+        // Item 2 - Movendo a tarefa "Estudar JavaScript"
+        const tarefasConcluidas = document.getElementById("lista-concluidas");
+        const tarefaJS = document.getElementById("tarefa-js");
+        tarefasConcluidas.appendChild(tarefaJS);
+
+        // Item 3 - Inserindo a tarefa "Fazer exercícios"
+        const tarefasPendentes = document.createElement("li");
+        tarefasPendentes.innerText = "Fazer exercícios";
+        const tarefaLivro = document.getElementById("tarefa-livro");
+        tarefaLivro.insertAdjacentElement("afterend", tarefasPendentes);
+
+        // Item 4 - Adicionando o texto [URGENTE] no tópico "Ler livro"
+        tarefaLivro.innerText = "[URGENTE] " + tarefaLivro.innerText;
+    </script>
+  </body>
+</html>
