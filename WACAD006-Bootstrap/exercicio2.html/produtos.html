@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Loja Web Academy</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-md" aria-label="Navegação principal">
+      <div class="container">
+        <!-- Nome da loja -->
+        <a class="navbar-brand" href="#">Loja Web Academy</a>
+        <!-- Botão hambúrguer para abrir o menu em telas menores -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Opções do menu -->
+        <div class="collapse navbar-collapse" id="menuNavbar">
+          <ul class="navbar-nav ms-auto">
+
+            <!-- Início -->
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Início</a>
+            </li>
+
+            <!-- Gerenciar produtos -->
+            <li class="nav-item">
+              <a class="nav-link active" href="produtos.html">Gerenciar produtos</a>
+            </li>
+
+            <!-- Sair -->
+            <li class="nav-item text-center">
+              <button type="button" class="btn btn-outline-light" onclick="window.location.href='login.html'">Sair</button>
+            </li>
+
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+    <!-- Fim da Navbar -->
+
+
+    <!-- gerenciar produtos -->
+
+    <main class="container py-4">
+
+      <!-- Título e botão -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Gerenciar Produtos</h1>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-bs-toggle="modal"
+          data-bs-target="#modalNovoProduto"
+        >
+          Novo Produto
+        </button>
+      </div>
+
+      <!-- Tabela -->
+      <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered">
+
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Produto</th>
+              <th>Preço</th>
+              <th>Estoque</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>1</td>
+              <td>Notebook</td>
+              <td>R$ 3.500,00</td>
+              <td>10</td>
+              <td>
+                <button type="button" class="btn btn-warning btn-sm">
+                  Editar
+                </button>
+
+                <button type="button" class="btn btn-danger btn-sm">
+                  Excluir
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>2</td>
+              <td>Mouse</td>
+              <td>R$ 80,00</td>
+              <td>25</td>
+              <td>
+                <button type="button" class="btn btn-warning btn-sm">
+                  Editar
+                </button>
+
+                <button type="button" class="btn btn-danger btn-sm">
+                  Excluir
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>3</td>
+              <td>Teclado</td>
+              <td>R$ 120,00</td>
+              <td class="text-danger">0</td>
+              <td>
+                <button type="button" class="btn btn-warning btn-sm">
+                  Editar
+                </button>
+
+                <button type="button" class="btn btn-danger btn-sm">
+                  Excluir
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>4</td>
+              <td>Monitor</td>
+              <td>R$ 950,00</td>
+              <td>8</td>
+              <td>
+                <button type="button" class="btn btn-warning btn-sm">
+                  Editar
+                </button>
+
+                <button type="button" class="btn btn-danger btn-sm">
+                  Excluir
+                </button>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+      </div>
+
+    </main>
+
+    <!-- gerenciar produtos -->
+
+
+    <!-- modal cadastrar produtos -->
+
+    <div
+      class="modal fade"
+      id="modalNovoProduto"
+      tabindex="-1"
+      aria-labelledby="modalNovoProdutoLabel"
+      aria-hidden="true"
+    >
+
+      <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+          <!-- Cabeçalho -->
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modalNovoProdutoLabel">
+              Novo Produto
+            </h2>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Fechar"
+            ></button>
+          </div>
+
+          <!-- Corpo -->
+          <div class="modal-body">
+
+            <form>
+
+              <!-- Produto -->
+              <div class="mb-3">
+                <label for="produto" class="form-label">
+                  Produto
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="produto"
+                  name="produto"
+                  required
+                >
+              </div>
+
+              <!-- Preço -->
+              <div class="mb-3">
+                <label for="preco" class="form-label">
+                  Preço
+                </label>
+
+                <input
+                  type="number"
+                  class="form-control"
+                  id="preco"
+                  name="preco"
+                  step="0.01"
+                  min="0"
+                  required
+                >
+              </div>
+
+              <!-- Estoque -->
+              <div class="mb-3">
+                <label for="estoque" class="form-label">
+                  Estoque
+                </label>
+
+                <input
+                  type="number"
+                  class="form-control"
+                  id="estoque"
+                  name="estoque"
+                  min="0"
+                  required
+                >
+              </div>
+
+              <!-- Botão confirmar -->
+              <button type="submit" class="btn btn-primary">
+                Confirmar cadastro
+              </button>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- modal cadastrar produtos -->
+
+
+    <!-- Bootstrap JavaScript -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+  </body>
+</html>
