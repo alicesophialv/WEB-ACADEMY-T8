@@ -1,0 +1,47 @@
+/* Layout 1 - caso não esteja visível, para visualizar, descomente o layout2.css no index.html */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f0f0f0;
+    padding: 20px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 120px 120px 120px;
+    gap: 12px;
+}
+
+.container > div {
+    border-radius: 8px;
+}
+
+.um {
+    grid-column: 1 / 3;
+    background-color: #ff7cb9;
+}
+
+.dois {
+    grid-column: 3 / 5;
+    background-color: #fc66ac;
+}
+
+.tres {
+    grid-column: 1;
+    background-color: #d64689;
+}
+
+.quatro {
+    grid-column: 2 / 5;
+    background-color: #aa3069;
+}
+
+.cinco {
+    grid-column: 1 / 5;
+    background-color: #5c1737;
+}
