@@ -1,2 +1,2 @@
-NOTA: 7.0
-FEEDBACK: Seu código não posicionou os itens usando as propriedades do CSS Grid.
+NOTA: 0.0
+FEEDBACK: Exercício não implementado.
