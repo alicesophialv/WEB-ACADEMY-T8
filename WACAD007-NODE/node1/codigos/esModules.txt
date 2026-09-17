@@ -1,0 +1,11 @@
+ES Modules é o sistema de módulos padrão do JavaScript moderno.
+
+Ele utiliza as palavras-chave import e export.
+
+Exemplo:
+export function somar(a, b) {
+    return a + b;
+}
+
+Para importar:
+import { somar } from "./arquivo.js";

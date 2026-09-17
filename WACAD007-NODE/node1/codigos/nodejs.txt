@@ -1,0 +1,5 @@
+Node.js é um ambiente de execução JavaScript baseado no motor V8.
+
+Ele permite executar JavaScript fora do navegador.
+
+O Node.js é bastante utilizado para desenvolver servidores, APIs e aplicações que trabalham com operações de entrada e saída.
