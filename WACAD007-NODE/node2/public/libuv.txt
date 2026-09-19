@@ -1,0 +1,5 @@
+Libuv é uma biblioteca utilizada pelo Node.js.
+
+Ela fornece recursos para operações assíncronas, como entrada e saída de dados, acesso a arquivos e comunicação de rede.
+
+O uso de operações assíncronas permite que o Node.js continue executando outras tarefas enquanto aguarda uma operação terminar.

@@ -1,0 +1,9 @@
+CommonJS é um sistema de módulos utilizado no Node.js.
+
+Ele permite exportar funcionalidades de um arquivo e importá-las em outro.
+
+Exemplo:
+module.exports = minhaFuncao;
+
+E para importar:
+const minhaFuncao = require("./arquivo");

@@ -1,0 +1,5 @@
+Nodemon é uma ferramenta utilizada durante o desenvolvimento de aplicações Node.js.
+
+Ele monitora os arquivos do projeto e reinicia automaticamente o servidor quando alguma alteração é detectada.
+
+Isso facilita o desenvolvimento porque não é necessário reiniciar manualmente a aplicação a cada mudança.
