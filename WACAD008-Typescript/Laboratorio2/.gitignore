@@ -1,0 +1,25 @@
+# Dependências do Node (caso use npm/yarn)
+node_modules/
+
+# Arquivos gerados na compilação do TypeScript
+*.js.map
+*.tsbuildinfo
+
+# (Opcional) Caso a sua pasta com os JS compilados seja gerada automaticamente pelo 'tsc'
+# Descomente a linha abaixo se não quiser enviar o JS gerado para o Git:
+# js/
+
+# Arquivos de configuração do editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Logs e variáveis de ambiente
+*.log
+npm-debug.log*
+.env
