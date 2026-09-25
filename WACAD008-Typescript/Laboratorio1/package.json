@@ -1,16 +1,17 @@
 {
-  "name": "typescript",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "devDependencies": {
-    "typescript": "^7.0.2"
-  }
+    "name": "laboratorio2",
+    "version": "1.0.0",
+    "description": "Laboratório 2",
+    "main": "server.js",
+    "scripts": {
+        "build": "tsc",
+        "start": "node server.js",
+        "dev": "tsc && node server.js"
+    },
+    "dependencies": {
+        "dotenv": "^17.2.2"
+    },
+    "devDependencies": {
+        "typescript": "^5.9.2"
+    }
 }

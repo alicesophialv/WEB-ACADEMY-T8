@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Carrinho de Compras</title>
+
+        <!-- Google Fonts - Poppins -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Bootstrap Icons -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+        <style>
+            body {
+                font-family: 'Poppins', sans-serif;
+                background-color: #f8f9fa;
+            }
+
+            .container {
+                max-width: 1200px;
+            }
+
+            h1, h2, h3, h4, h5, h6 {
+                font-weight: 600;
+            }
+
+            .card {
+                border-radius: 16px;
+                border: none;
+            }
+
+            .info-card .card-icon {
+                width: 56px;
+                height: 56px;
+                flex-shrink: 0;
+                flex-grow: 0;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <main class="container py-5">
+
+            <!-- Título da página -->
+            <div class="pagetitle mb-4">
+                <h1 class="mb-1">Carrinho de Compras</h1>
+            </div>
+
+            <!-- Estatísticas (Info Cards) -->
+            <div class="row g-3 mb-4">
+
+                <!-- Card: Quantidade de produtos -->
+                <div class="col-md-6">
+                    <div class="card info-card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-muted fs-6 fw-normal mb-3">Quantidade de Produtos</h5>
+                            <div class="d-flex align-items-center">
+                                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary">
+                                    <i class="bi bi-cart3 fs-3"></i>
+                                </div>
+                                <div class="ps-3">
+                                    <h6 id="num-produtos" class="fs-3 fw-bold mb-0">0</h6>
+                                    <span class="text-muted small">no carrinho</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Valor Total -->
+                <div class="col-md-6">
+                    <div class="card info-card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-muted fs-6 fw-normal mb-3">Valor Total do Carrinho</h5>
+                            <div class="d-flex align-items-center">
+                                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success">
+                                    <i class="bi bi-cash-stack fs-3"></i>
+                                </div>
+                                <div class="ps-3">
+                                    <h6 id="valor-total" class="fs-3 fw-bold mb-0">R$ 0,00</h6>
+                                    <span class="text-muted small">soma dos itens</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Formulário de cadastro de produto -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 class="h5 mb-4">Adicionar Produto</h2>
+
+                    <form id="form-produto">
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label for="tipo" class="form-label">Tipo de produto</label>
+                                <select id="tipo" class="form-select" required>
+                                    <option value="">Selecione um produto</option>
+                                    <option value="tv">TV</option>
+                                    <option value="celular">Celular</option>
+                                    <option value="bicicleta">Bicicleta</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="modelo" class="form-label">Modelo</label>
+                                <input type="text" id="modelo" class="form-control" placeholder="Informe o modelo" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="fabricante" class="form-label">Fabricante</label>
+                                <input type="text" id="fabricante" class="form-control" placeholder="Informe o fabricante" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="valor" class="form-label">Valor (R$)</label>
+                                <input type="number" id="valor" class="form-control" placeholder="Informe o valor" min="0.01" step="0.01" required>
+                            </div>
+
+                            <!-- Campos Específicos: TV -->
+                            <div id="campo-tv" class="row g-3 d-none mt-1">
+                                <div class="col-md-6">
+                                    <label for="resolucao" class="form-label">Resolução</label>
+                                    <input type="text" id="resolucao" class="form-control" placeholder="Ex.: 4K">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="tamanhoTV" class="form-label">Tamanho em polegadas</label>
+                                    <input type="number" id="tamanhoTV" class="form-control" placeholder="Ex.: 50" min="1">
+                                </div>
+                            </div>
+
+                            <!-- Campos Específicos: Celular -->
+                            <div id="campo-celular" class="row g-3 d-none mt-1">
+                                <div class="col-md-6">
+                                    <label for="memoria" class="form-label">Memória (GB)</label>
+                                    <input type="number" id="memoria" class="form-control" placeholder="Ex.: 128" min="1">
+                                </div>
+                            </div>
+
+                            <!-- Campos Específicos: Bicicleta -->
+                            <div id="campo-bicicleta" class="row g-3 d-none mt-1">
+                                <div class="col-md-6">
+                                    <label for="aro" class="form-label">Tamanho do aro</label>
+                                    <input type="number" id="aro" class="form-control" placeholder="Ex.: 29" min="1">
+                                </div>
+                            </div>
+
+                            <div class="col-12 d-flex gap-2 mt-4">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-cart-plus me-1"></i> Adicionar ao Carrinho
+                                </button>
+                                <button type="reset" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i> Limpar
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tabela de produtos no carrinho -->
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 mb-4">Produtos no Carrinho</h2>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Tipo</th>
+                                    <th scope="col">Modelo</th>
+                                    <th scope="col">Especificação</th>
+                                    <th scope="col">Fabricante</th>
+                                    <th scope="col">Valor</th>
+                                    <th scope="col">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-produtos"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script type="module" src="js/main.js"></script>
+    </body>
+
+</html>

@@ -1,0 +1,17 @@
+{
+    "name": "laboratorio3",
+    "version": "1.0.0",
+    "description": "Laboratório 3 - Generics, classes e interfaces",
+    "main": "server.js",
+    "scripts": {
+        "build": "tsc",
+        "start": "node server.js",
+        "dev": "tsc && node server.js"
+    },
+    "dependencies": {
+        "dotenv": "^17.2.2"
+    },
+    "devDependencies": {
+        "typescript": "^5.9.2"
+    }
+}

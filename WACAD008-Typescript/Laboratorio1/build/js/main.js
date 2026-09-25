@@ -12,9 +12,7 @@ const btnCancelar = document.getElementById("btn-cancelar");
 const listaLembretes = document.getElementById("lista-lembretes");
 const modalTitulo = document.getElementById("modalLembreteLabel");
 const modalLembrete = document.getElementById("modalLembrete");
-// ==========================
 // Funções CRUD
-// ==========================
 // Criar um lembrete
 function adicionarLembrete(titulo, descricao, dataLimite) {
     const novoLembrete = [
