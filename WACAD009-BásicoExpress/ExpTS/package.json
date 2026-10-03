@@ -5,6 +5,7 @@
   "main": "index.ts",
   "scripts": {
     "start": "nodemon --watch src --ext js,ts,json --exec tsx src/index.ts",
+    "sass": "npx sass public/scss/main.scss public/css/main.css --watch",
     "build": "tsc",
     "start:prod": "node dist/index.js"
   },
@@ -18,7 +19,8 @@
     "express": "^5.2.1",
     "express-handlebars": "^9.0.1",
     "lorem-ipsum": "^3.0.0",
-    "morgan": "^1.12.1"
+    "morgan": "^1.12.1",
+    "sass": "^1.105.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

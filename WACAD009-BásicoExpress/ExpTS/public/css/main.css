@@ -1,0 +1,20 @@
+:root {
+  --primary: #680131;
+}
+
+.titulo-ufam {
+  color: #207245;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.lista-profs li {
+  color: pink;
+}
+
+.lista-profs {
+  background-color: var(--primary);
+  margin: 8px;
+}
+
+/*# sourceMappingURL=main.css.map */

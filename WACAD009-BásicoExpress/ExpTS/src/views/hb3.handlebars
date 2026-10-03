@@ -1,16 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h2>Professores do IComp</h2>
-    <ul>
-        {{#each profs}}
-            <li>{{ this.name }} - Sala: {{ this.room }}</li>
-        {{/each}}
-    </ul>
-</body>
-</html>
+<h2>Professores do IComp</h2>
+<img src="/img/logo-express.png" alt="Logo Express" width="200">
+<ul class="lista-profs">
+    {{#each profs}}
+        <li>{{ this.name }} - Sala: {{ this.room }}</li>
+    {{/each}}
+</ul>
+<img src="/img/logo-ufam.png" alt="Logo UFAM" width="200">

@@ -34,15 +34,14 @@ const bemvindo = (req: Request, res: Response) => {
 const hb1 = (req: Request, res: Response) => {
     const ufam = "Universidade Federal do Amazonas";
     res.render("hb1", {
-        layout: false, ufam
+        ufam
     });
 }
 
 const hb2 = (req: Request, res: Response) => {
     res.render("hb2", {
         poweredByNode: false,
-        message: "Agradeça ao Ryan Dahl",
-        layout: false,
+        message: "Agradeça ao Ryan Dahl"
     });
 };
 
@@ -54,21 +53,23 @@ const hb3 = (req: Request, res: Response) => {
         { name: "Edleno Moura", room: "6346" },
     ];
     res.render("hb3", {
-        profs,
-        layout: false,
+        profs
     });
 };
 
 const hb4 = (req: Request, res: Response) => {
-        const profs = [
-        { name: "Eduardo Feitosa", room: "2342" },
-        { name: "Tayana Conte", room: "1834" },
-        { name: "Leandro Galvão", room: "2347" },
-        { name: "Edleno Moura", room: "6346" },
+    const technologies = [
+        { name: "Express", type: "Framework", poweredByNodejs: true },
+        { name: "Laravel", type: "Framework", poweredByNodejs: false },
+        { name: "React", type: "Library", poweredByNodejs: true },
+        { name: "Handlebars", type: "Engine View", poweredByNodejs: true },
+        { name: "Django", type: "Framework", poweredByNodejs: false },
+        { name: "Docker", type: "Virtualization", poweredByNodejs: false },
+        { name: "Sequelize", type: "ORM tool", poweredByNodejs: true },
     ];
+
     res.render("hb4", {
-        profs,
-        layout: false,
+        technologies
     });
 };
 

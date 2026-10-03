@@ -26,11 +26,21 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use("/img", express.static(`${process.cwd()}/public/img`));
-app.use("/css", express.static(`${process.cwd()}/public/css`));
+app.use("/img", [
+    express.static(`${process.cwd()}/public/img`), 
+    express.static(`${process.cwd()}/public/img2`)
+]);
+app.use("/css", [
+    express.static(`${process.cwd()}/public/css`),
+    express.static(`${process.cwd()}/public/css2`)
+]);
 app.use("/js", express.static(`${process.cwd()}/public/js`));
 
 app.use(router);
+
+router.get("/favicon.ico", (req, res) => {
+    res.send();
+});
 
 router.use((req, res) => {
     res.status(404).send("404!!!");

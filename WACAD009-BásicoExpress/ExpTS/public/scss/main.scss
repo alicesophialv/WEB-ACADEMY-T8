@@ -1,0 +1,22 @@
+:root { 
+    --primary: #680131;
+}
+
+$color: pink;
+$space: 4px;
+$cor-ufam: #207245;
+
+.titulo-ufam {
+    color: $cor-ufam;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.lista-profs li {
+    color: $color;
+}
+.lista-profs {
+    background-color: var(--primary);
+    margin: $space * 2;
+}
+
