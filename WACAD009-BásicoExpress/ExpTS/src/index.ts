@@ -13,6 +13,7 @@ app.engine(
     "handlebars", 
     engine({
         helpers,
+        partialsDir: `${process.cwd()}/src/views/partials`,
     }),
 );
 
@@ -36,6 +37,8 @@ app.use("/css", [
 ]);
 app.use("/js", express.static(`${process.cwd()}/public/js`));
 
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(router);
 
 router.get("/favicon.ico", (req, res) => {

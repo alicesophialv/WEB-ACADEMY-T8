@@ -1,3 +1,7 @@
-body {
-    background-color: cadetblue;
+a {
+    color: black;
+}
+
+.products tr td:last-child {
+    text-align: right;
 }

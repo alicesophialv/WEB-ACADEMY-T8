@@ -1,0 +1,9 @@
+<div class="card" style="width: 18rem;">
+  <div class="card-body">
+    <h5 class="card-title">{{product.name}}</h5>
+    <p class="card-text" mb-0><strong>Preço:</strong> R$ {{product.price}}</p>
+    <p class="card-text" mb-2><strong>Estoque:</strong> {{product.stock}}</p>
+    <a href="/products/update/{{product.id}}" class="card-link"><i class="bi bi-pencil-square"></i></a>
+    <a href="/products/remove/{{product.id}}" class="card-link"><i class="bi bi-trash"></i></a>
+  </div>
+</div>

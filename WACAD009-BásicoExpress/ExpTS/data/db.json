@@ -1,0 +1,23 @@
+{
+  "products": [
+    {
+      "id": "2",
+      "name": "Tablet",
+      "price": 200,
+      "stock": 8
+    },
+    {
+      "id": "3",
+      "name": "Monitor",
+      "price": 150,
+      "stock": 12
+    },
+    {
+      "name": "Computador DELL",
+      "price": "6000",
+      "stock": "30",
+      "id": "_vK-XK_EaJE"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

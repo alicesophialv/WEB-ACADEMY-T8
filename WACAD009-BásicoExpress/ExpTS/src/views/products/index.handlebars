@@ -1,0 +1,90 @@
+<div class="d-flex justify-content-between align-items-center">
+  <h2>Produtos</h2>
+  <h4>
+    <a href="/products/create">
+      <i class="bi bi-plus-square"></i>
+    </a>
+  </h4>
+</div>
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th scope="col">Nome</th>
+      <th scope="col">Preço</th>
+      <th scope="col">Estoque</th>
+      <th scope="col"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each products}}
+    <tr>
+      <th scope="row">{{name}}</th>
+      <td>{{price}}</td>
+      <td>{{stock}}</td>
+      <td>
+        <a href="/products/read/{{id}}">
+          <i class="bi bi-eye"></i>
+        </a>
+
+        <a href="/products/update/{{id}}">
+          <i class="bi bi-pencil-square"></i>
+        </a>
+
+        <a href="#" data-bs-toggle="modal" data-bs-target="#product-{{id}}">
+          <i class="bi bi-trash"></i>
+        </a>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+{{#each products}}
+<!-- Modal -->
+<div
+  class="modal fade"
+  id="product-{{id}}"
+  tabindex="-1"
+  aria-labelledby="exampleModalLabel-{{id}}"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel-{{id}}">
+          Deseja excluir o produto {{name}}?
+        </h1>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <div class="modal-body">
+        Deseja realmente excluir o produto {{name}}?
+      </div>
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-bs-dismiss="modal"
+        >
+          Fechar
+        </button>
+
+        <button type="button" class="btn btn-primary" onclick="removeProduct('{{id}}')">
+          Excluir
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+{{/each}}
