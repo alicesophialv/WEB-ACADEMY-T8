@@ -1,0 +1,26 @@
+{
+  "name": "lab04-prisma-mysql",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Laboratorio 04 - Esquema relacional de sistema de compras com TypeScript, Prisma e MySQL",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "prisma:generate": "prisma generate --config prisma7.config.ts",
+    "prisma:validate": "prisma validate --config prisma7.config.ts",
+    "prisma:migrate": "prisma migrate dev --config prisma7.config.ts",
+    "prisma:studio": "prisma studio --config prisma7.config.ts"
+  },
+  "dependencies": {
+    "@prisma/adapter-mariadb": "^7.10.0",
+    "@prisma/client": "^7.10.0",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "prisma": "^7.10.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

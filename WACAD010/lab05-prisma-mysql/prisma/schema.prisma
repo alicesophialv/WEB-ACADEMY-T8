@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma/client"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model CategoriaProduto {
+  idcategoria_produto Int                   @id @default(autoincrement())
+  nome                String                @db.VarChar(255)
+  subcategorias       SubcategoriaProduto[]
+
+  @@map("categoria_produto")
+}
+
+model SubcategoriaProduto {
+  idsubcategoria_produto                 Int              @id @default(autoincrement())
+  nome                                   String           @db.VarChar(50)
+  categoria_produto_idcategoria_produto Int
+  categoria                              CategoriaProduto @relation(fields: [categoria_produto_idcategoria_produto], references: [idcategoria_produto])
+  produtos                               Produto[]
+
+  @@map("subcategoria_produto")
+}
+
+model Produto {
+  idproduto                                   Int                 @id @default(autoincrement())
+  modelo                                      String              @db.VarChar(25)
+  fabricante                                  String              @db.VarChar(25)
+  preco_base                                  Decimal             @map("preço_base") @db.Decimal(10, 2)
+  estoque                                     Int
+  subcategoria_produto_idsubcategoria_produto Int
+  subcategoria                                SubcategoriaProduto @relation(fields: [subcategoria_produto_idsubcategoria_produto], references: [idsubcategoria_produto])
+  itens_estoque                               ItensEstoque[]
+
+  @@map("produto")
+}
+
+model ItensEstoque {
+  numero_serie      String       @id @db.VarChar(100)
+  status            String       @db.VarChar(45)
+  produto_idproduto Int
+  produto           Produto      @relation(fields: [produto_idproduto], references: [idproduto])
+  compras           Compras[]
+  itens_compra      ItemCompra[]
+
+  @@map("itens_estoque")
+}
+
+model Cliente {
+  cpf                String     @id @db.VarChar(11)
+  nome               String     @db.VarChar(255)
+  email              String     @db.VarChar(255)
+  data_de_nascimento String     @db.VarChar(30)
+  telefone           String?    @db.VarChar(15)
+  enderecos          Endereco[]
+
+  @@map("cliente")
+}
+
+model Endereco {
+  idendereco  Int       @id @map("idendereço") @default(autoincrement())
+  numero      Int
+  rua         String    @db.VarChar(45)
+  bairro      String    @db.VarChar(45)
+  cidade      String    @db.VarChar(45)
+  estado      String    @db.VarChar(45)
+  pais        String    @db.VarChar(45)
+  cep         String    @db.VarChar(8)
+  cliente_cpf String    @db.VarChar(11)
+  cliente     Cliente   @relation(fields: [cliente_cpf], references: [cpf])
+  compras     Compras[]
+
+  @@map("endereço")
+}
+
+model Compras {
+  id_compra                  Int           @id @default(autoincrement())
+  data_compra                DateTime?     @db.Date
+  desconto                   Decimal?      @db.Decimal(10, 2)
+  itens_estoque_numero_serie String?       @db.VarChar(100)
+  endereco_idendereco        Int           @map("endereço_idendereço")
+  endereco                   Endereco      @relation(fields: [endereco_idendereco], references: [idendereco])
+  item_estoque               ItensEstoque? @relation(fields: [itens_estoque_numero_serie], references: [numero_serie])
+  itens                      ItemCompra[]
+
+  @@map("compras")
+}
+
+model ItemCompra {
+  iditem_compra              Int          @id @default(autoincrement())
+  quantidade                 Int
+  compras_id_compra          Int
+  compra                     Compras      @relation(fields: [compras_id_compra], references: [id_compra])
+  itens_estoque_numero_serie String       @db.VarChar(100)
+  item_estoque               ItensEstoque @relation(fields: [itens_estoque_numero_serie], references: [numero_serie])
+
+  @@map("item_compra")
+}
