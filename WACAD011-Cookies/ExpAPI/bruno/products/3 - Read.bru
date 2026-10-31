@@ -1,0 +1,21 @@
+meta {
+  name: 3 - Read
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/products/{{productId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("retorna o produto pedido", function () {
+    expect(res.getBody().id).to.equal(bru.getEnvVar("productId"));
+  });
+}
