@@ -2,17 +2,20 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { LoginFormData } from '../types/forms'
 
 export default function Login() {
   const router = useRouter()
 
-  const [email, setEmail] = useState<string>('')
-  const [password, setPassword] = useState<string>('')
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginFormData>()
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    console.log({ email, password })
+  const onSubmit = (data: LoginFormData) => {
+    console.log(data)
     router.push('/')
   }
 
@@ -35,7 +38,7 @@ export default function Login() {
               <div className='card-body p-4 p-md-5'>
                 <h4 className='card-title fw-bold mb-4'>Entrar</h4>
 
-                <form onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit(onSubmit)} noValidate>
                   <div className='mb-3'>
                     <label htmlFor='email' className='form-label'>
                       Email
@@ -45,10 +48,11 @@ export default function Login() {
                       className='form-control form-control-lg'
                       id='email'
                       aria-describedby='email'
-                      required
-                      value={email}
-                      onChange={(event) => setEmail(event.target.value)}
+                      {...register('email', { required: 'O email é obrigatório' })}
                     />
+                    {errors.email && (
+                      <span className='text-danger small'>{errors.email.message}</span>
+                    )}
                   </div>
 
                   <div className='mb-3'>
@@ -59,10 +63,17 @@ export default function Login() {
                       type='password'
                       className='form-control form-control-lg'
                       id='password'
-                      required
-                      value={password}
-                      onChange={(event) => setPassword(event.target.value)}
+                      {...register('password', {
+                        required: 'A senha é obrigatória',
+                        minLength: {
+                          value: 6,
+                          message: 'A senha deve ter no mínimo 6 caracteres',
+                        },
+                      })}
                     />
+                    {errors.password && (
+                      <span className='text-danger small'>{errors.password.message}</span>
+                    )}
                   </div>
 
                   <div className='d-grid col-12'>

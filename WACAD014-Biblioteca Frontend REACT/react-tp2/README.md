@@ -42,4 +42,5 @@ A API de favoritos é um json-server publicado na Vercel. O endereço fica em `s
   - página `/favorites` com `useQuery` (GET), estados de carregando e erro, e botão remover com `useMutation` (DELETE) + `invalidateQueries`
   - páginas de login e cadastro, Navbar escondida nelas com `usePathname`, botão Sair levando para `/login`
   - página de detalhes do produto com rota dinâmica, `useParams` e `useQuery`; clicar na imagem do card leva para ela com `router.push`
-  - formulários de login e cadastro controlados com `useState` (`value` + `onChange`), `handleSubmit` com `preventDefault`, `console.log` dos dados e redirecionamento para `/`
+  - formulários de login e cadastro controlados com `useState` (`value` + `onChange`), `handleSubmit` com `preventDefault`, `console.log` dos dados e redirecionamento para `/` (essa versão está no commit "Trabalho Prático 2 (TP2)")
+- Opcional: formulários de login e cadastro refatorados com React Hook Form (`useForm`, `register`, `handleSubmit` e `formState.errors`), com campos obrigatórios, senha com no mínimo 6 caracteres e confirmação de email

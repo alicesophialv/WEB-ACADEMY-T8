@@ -2,19 +2,20 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { RegisterFormData } from '../types/forms'
 
 export default function Register() {
   const router = useRouter()
 
-  const [name, setName] = useState<string>('')
-  const [email, setEmail] = useState<string>('')
-  const [confirmEmail, setConfirmEmail] = useState<string>('')
-  const [password, setPassword] = useState<string>('')
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<RegisterFormData>()
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    console.log({ name, email, confirmEmail, password })
+  const onSubmit = (data: RegisterFormData) => {
+    console.log(data)
     router.push('/')
   }
 
@@ -37,7 +38,7 @@ export default function Register() {
               <div className='card-body p-4 p-md-5'>
                 <h4 className='card-title fw-bold mb-4'>Criar conta</h4>
 
-                <form onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit(onSubmit)} noValidate>
                   <div className='mb-3'>
                     <label htmlFor='name' className='form-label'>
                       Nome
@@ -47,10 +48,11 @@ export default function Register() {
                       className='form-control form-control-lg'
                       id='name'
                       aria-describedby='name'
-                      required
-                      value={name}
-                      onChange={(event) => setName(event.target.value)}
+                      {...register('name', { required: 'O nome é obrigatório' })}
                     />
+                    {errors.name && (
+                      <span className='text-danger small'>{errors.name.message}</span>
+                    )}
                   </div>
 
                   <div className='mb-3'>
@@ -62,10 +64,11 @@ export default function Register() {
                       className='form-control form-control-lg'
                       id='email'
                       aria-describedby='email'
-                      required
-                      value={email}
-                      onChange={(event) => setEmail(event.target.value)}
+                      {...register('email', { required: 'O email é obrigatório' })}
                     />
+                    {errors.email && (
+                      <span className='text-danger small'>{errors.email.message}</span>
+                    )}
                   </div>
 
                   <div className='mb-3'>
@@ -77,10 +80,15 @@ export default function Register() {
                       className='form-control form-control-lg'
                       id='confirmEmail'
                       aria-describedby='confirmEmail'
-                      required
-                      value={confirmEmail}
-                      onChange={(event) => setConfirmEmail(event.target.value)}
+                      {...register('confirmEmail', {
+                        required: 'Confirme o seu email',
+                        validate: (value, formValues) =>
+                          value === formValues.email || 'Os emails não são iguais',
+                      })}
                     />
+                    {errors.confirmEmail && (
+                      <span className='text-danger small'>{errors.confirmEmail.message}</span>
+                    )}
                   </div>
 
                   <div className='mb-3'>
@@ -91,10 +99,17 @@ export default function Register() {
                       type='password'
                       className='form-control form-control-lg'
                       id='password'
-                      required
-                      value={password}
-                      onChange={(event) => setPassword(event.target.value)}
+                      {...register('password', {
+                        required: 'A senha é obrigatória',
+                        minLength: {
+                          value: 6,
+                          message: 'A senha deve ter no mínimo 6 caracteres',
+                        },
+                      })}
                     />
+                    {errors.password && (
+                      <span className='text-danger small'>{errors.password.message}</span>
+                    )}
                   </div>
 
                   <div className='d-grid col-12'>
