@@ -1,0 +1,21 @@
+meta {
+  name: 3 - Get Users
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/users
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("retorna uma lista", function () {
+    expect(res.getBody()).to.be.an("array");
+  });
+}

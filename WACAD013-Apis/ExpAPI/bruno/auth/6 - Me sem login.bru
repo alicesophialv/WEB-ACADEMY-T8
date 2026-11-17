@@ -1,0 +1,17 @@
+meta {
+  name: 6 - Me sem login
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/auth/me
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 401 (isAuth bloqueou)", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}

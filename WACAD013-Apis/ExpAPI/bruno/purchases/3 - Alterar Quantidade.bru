@@ -1,0 +1,23 @@
+meta {
+  name: 3 - Alterar Quantidade
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/purchases/cart/{{productId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "quantity": 2
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

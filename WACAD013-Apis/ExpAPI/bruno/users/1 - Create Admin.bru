@@ -1,0 +1,30 @@
+meta {
+  name: 1 - Create Admin
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Admin {{$timestamp}}",
+    "email": "admin{{$timestamp}}@mail.com",
+    "password": "123456",
+    "userTypeId": "{{admin}}"
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("não retorna a senha", function () {
+    expect(res.getBody()).to.not.have.property("password");
+  });
+}

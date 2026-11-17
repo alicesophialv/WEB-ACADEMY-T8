@@ -1,0 +1,17 @@
+meta {
+  name: 4 - Cliente acessa rota de admin
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/users
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 403 (isAdmin bloqueou)", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+}

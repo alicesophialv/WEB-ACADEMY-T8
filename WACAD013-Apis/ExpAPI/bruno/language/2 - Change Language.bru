@@ -1,0 +1,31 @@
+meta {
+  name: 2 - Change Language
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/languages/change
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lang": "en-US"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("retorna a nova linguagem", function () {
+    expect(res.getBody().lang).to.equal("en-US");
+  });
+
+  test("envia o Set-Cookie lang=en-US", function () {
+    expect(String(res.getHeader("set-cookie"))).to.contain("lang=en-US");
+  });
+}

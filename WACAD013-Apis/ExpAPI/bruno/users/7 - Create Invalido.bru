@@ -1,0 +1,26 @@
+meta {
+  name: 7 - Create Invalido
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "A",
+    "email": "nao-e-email",
+    "password": "123",
+    "userTypeId": "tipo-invalido"
+  }
+}
+
+tests {
+  test("status 422", function () {
+    expect(res.getStatus()).to.equal(422);
+  });
+}

@@ -1,0 +1,36 @@
+meta {
+  name: 1 - Signup
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/signup
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Cliente {{$timestamp}}",
+    "email": "cliente{{$timestamp}}@mail.com",
+    "password": "123456"
+  }
+}
+
+script:post-response {
+  // Guarda o e-mail do cliente criado para o login
+  if (res.getStatus() === 201) {
+    bru.setEnvVar("clientEmail", res.getBody().email);
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("cria sempre um CLIENT", function () {
+    expect(res.getBody().userTypeId).to.equal(bru.getEnvVar("client"));
+  });
+}

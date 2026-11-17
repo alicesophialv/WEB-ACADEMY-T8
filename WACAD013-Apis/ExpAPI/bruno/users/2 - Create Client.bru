@@ -1,0 +1,37 @@
+meta {
+  name: 2 - Create Client
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Cliente {{$timestamp}}",
+    "email": "cliente{{$timestamp}}@mail.com",
+    "password": "123456",
+    "userTypeId": "{{client}}"
+  }
+}
+
+script:post-response {
+  // Guarda o id do usuário criado para usar nas próximas requisições
+  if (res.getStatus() === 201) {
+    bru.setEnvVar("userId", res.getBody().id);
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("não retorna a senha", function () {
+    expect(res.getBody()).to.not.have.property("password");
+  });
+}

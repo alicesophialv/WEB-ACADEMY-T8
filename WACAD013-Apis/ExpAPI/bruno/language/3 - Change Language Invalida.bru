@@ -1,0 +1,23 @@
+meta {
+  name: 3 - Change Language Invalida
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/languages/change
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lang": "fr-FR"
+  }
+}
+
+tests {
+  test("status 422", function () {
+    expect(res.getStatus()).to.equal(422);
+  });
+}

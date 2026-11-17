@@ -1,0 +1,17 @@
+meta {
+  name: 4 - Remover do Carrinho
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/purchases/cart/{{productId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

@@ -1,0 +1,28 @@
+meta {
+  name: 5 - Concluir Compra
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/purchases
+  body: none
+  auth: none
+}
+
+script:post-response {
+  // Guarda o id da compra criada
+  if (res.getStatus() === 201) {
+    bru.setEnvVar("purchaseId", res.getBody().id);
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("salva os itens da compra", function () {
+    expect(res.getBody().items).to.be.an("array").that.is.not.empty;
+  });
+}

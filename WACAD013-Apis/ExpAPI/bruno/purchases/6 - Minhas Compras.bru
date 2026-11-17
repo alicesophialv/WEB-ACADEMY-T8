@@ -1,0 +1,17 @@
+meta {
+  name: 6 - Minhas Compras
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/purchases
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

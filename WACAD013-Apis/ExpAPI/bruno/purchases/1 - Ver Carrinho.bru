@@ -1,0 +1,22 @@
+meta {
+  name: 1 - Ver Carrinho
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/purchases/cart
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("retorna itens e total", function () {
+    expect(res.getBody()).to.have.property("items");
+    expect(res.getBody()).to.have.property("total");
+  });
+}
