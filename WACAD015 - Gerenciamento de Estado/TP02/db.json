@@ -1,0 +1,19 @@
+{
+  "favorites": [
+    {
+      "id": "camera",
+      "fotos": [
+        {
+          "titulo": "camera-2",
+          "src": "https://ranekapi.origamid.dev/wp-content/uploads/2019/03/camera.jpg"
+        }
+      ],
+      "nome": "Câmera",
+      "preco": "2199",
+      "desconto": 10,
+      "descricao": "descrição legal",
+      "vendido": "false",
+      "usuario_id": "lobo@origamid.com"
+    }
+  ]
+}
