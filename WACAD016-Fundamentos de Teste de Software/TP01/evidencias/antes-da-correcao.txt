@@ -1,0 +1,439 @@
+FAIL src/utils/validacoes.test.js
+  firstName
+    √ deve retornar sempre uma string
+    quando o nome possui apenas uma palavra
+      √ deve retornar o próprio nome (3 ms)
+      × deve retornar o nome sem os espaços nas extremidades (4 ms)
+    quando o nome é composto por várias palavras
+      √ deve retornar apenas o primeiro nome de um nome com duas palavras
+      × deve retornar apenas o primeiro nome de um nome com três ou mais palavras
+      × não deve conter espaços no resultado (1 ms)
+      × deve ignorar espaços no início do nome (1 ms)
+      × deve tratar vários espaços seguidos entre as palavras
+      √ deve preservar acentos e caracteres especiais do primeiro nome
+    quando o nome é vazio
+      √ deve retornar uma string vazia para string vazia
+      × deve retornar uma string vazia para string composta só por espaços (1 ms)
+  checkStockAvailability
+    √ deve retornar sempre um booleano
+    quando a quantidade desejada está disponível
+      √ deve retornar true para laptop com quantidade 1
+      √ deve retornar true para smartphone com quantidade 19
+      √ deve retornar true para headphone com quantidade 3
+      √ deve retornar true para tablet com quantidade 7
+      √ deve retornar true para laptop quando a quantidade é exatamente o estoque (10) (1 ms)
+      √ deve retornar true para smartphone quando a quantidade é exatamente o estoque (20)
+      √ deve retornar true para headphone quando a quantidade é exatamente o estoque (5)
+      √ deve retornar true para tablet quando a quantidade é exatamente o estoque (15)
+    quando a quantidade desejada excede o estoque
+      × deve retornar false para laptop com quantidade 11
+      × deve retornar false para smartphone com quantidade 21
+      × deve retornar false para headphone com quantidade 6
+      × deve retornar false para tablet com quantidade 100
+    quando o produto está sem estoque
+      √ deve retornar false para book, que tem estoque zero
+    quando o produto não existe no estoque
+      × deve retornar false para um produto não cadastrado
+      × deve diferenciar maiúsculas de minúsculas no tipo do produto
+      × não deve considerar propriedades herdadas de Object como produtos
+    quando a quantidade é inválida
+      × deve retornar false para quantidade zero
+      × deve retornar false para quantidade negativa (1 ms)
+      × deve retornar false para quantidade não inteira
+      × deve retornar false quando a quantidade não é um número (1 ms)
+  calculateTotalPrice
+    √ deve retornar sempre um número
+    quando o array possui produtos
+      × deve calcular o total do exemplo da documentação (10*2 + 15*2 + 20*1 = 70)
+      × deve multiplicar o preço pela quantidade quando há um único produto
+      × deve somar todos os produtos, e não apenas o último
+      × deve lidar com preços decimais sem erro de arredondamento relevante
+      × deve contribuir com zero para produtos com quantidade zero (1 ms)
+      √ deve contribuir com zero para produtos com preço zero (brinde)
+      √ não deve alterar o array de produtos recebido
+    quando o array está vazio
+      √ deve retornar 0
+
+  ● firstName › quando o nome possui apenas uma palavra › deve retornar o nome sem os espaços nas extremidades
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Alice"
+    Received: "  Alice "
+
+    [0m [90m 12 |[39m
+     [90m 13 |[39m     it([32m"deve retornar o nome sem os espaços nas extremidades"[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 14 |[39m       expect(firstName([32m"  Alice  "[39m))[33m.[39mtoBe([32m"Alice"[39m)[33m;[39m
+     [90m    |[39m                                      [31m[1m^[22m[39m
+     [90m 15 |[39m     })[33m;[39m
+     [90m 16 |[39m   })[33m;[39m
+     [90m 17 |[39m[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:14:38)
+
+  ● firstName › quando o nome é composto por várias palavras › deve retornar apenas o primeiro nome de um nome com três ou mais palavras
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Alice"
+    Received: "Alice Sophia Lima"
+
+    [0m [90m 22 |[39m
+     [90m 23 |[39m     it([32m"deve retornar apenas o primeiro nome de um nome com três ou mais palavras"[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 24 |[39m       expect(firstName([32m"Alice Sophia Lima Vieira"[39m))[33m.[39mtoBe([32m"Alice"[39m)[33m;[39m
+     [90m    |[39m                                                     [31m[1m^[22m[39m
+     [90m 25 |[39m     })[33m;[39m
+     [90m 26 |[39m
+     [90m 27 |[39m     it([32m"não deve conter espaços no resultado"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:24:53)
+
+  ● firstName › quando o nome é composto por várias palavras › não deve conter espaços no resultado
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /\s/
+    Received string:      "Maria da"
+
+    [0m [90m 26 |[39m
+     [90m 27 |[39m     it([32m"não deve conter espaços no resultado"[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 28 |[39m       expect(firstName([32m"Maria da Silva"[39m))[33m.[39mnot[33m.[39mtoMatch([35m/\s/[39m)[33m;[39m
+     [90m    |[39m                                               [31m[1m^[22m[39m
+     [90m 29 |[39m     })[33m;[39m
+     [90m 30 |[39m
+     [90m 31 |[39m     it([32m"deve ignorar espaços no início do nome"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toMatch (src/utils/validacoes.test.js:28:47)
+
+  ● firstName › quando o nome é composto por várias palavras › deve ignorar espaços no início do nome
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Maria"
+    Received: "   Maria da"
+
+    [0m [90m 30 |[39m
+     [90m 31 |[39m     it([32m"deve ignorar espaços no início do nome"[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 32 |[39m       expect(firstName([32m"   Maria da Silva"[39m))[33m.[39mtoBe([32m"Maria"[39m)[33m;[39m
+     [90m    |[39m                                              [31m[1m^[22m[39m
+     [90m 33 |[39m     })[33m;[39m
+     [90m 34 |[39m
+     [90m 35 |[39m     it([32m"deve tratar vários espaços seguidos entre as palavras"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:32:46)
+
+  ● firstName › quando o nome é composto por várias palavras › deve tratar vários espaços seguidos entre as palavras
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "João"
+    Received: "João   "
+
+    [0m [90m 34 |[39m
+     [90m 35 |[39m     it([32m"deve tratar vários espaços seguidos entre as palavras"[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 36 |[39m       expect(firstName([32m"João    Pedro"[39m))[33m.[39mtoBe([32m"João"[39m)[33m;[39m
+     [90m    |[39m                                          [31m[1m^[22m[39m
+     [90m 37 |[39m     })[33m;[39m
+     [90m 38 |[39m
+     [90m 39 |[39m     it([32m"deve preservar acentos e caracteres especiais do primeiro nome"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:36:42)
+
+  ● firstName › quando o nome é vazio › deve retornar uma string vazia para string composta só por espaços
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: ""
+    Received: "    "
+
+    [0m [90m 49 |[39m
+     [90m 50 |[39m     it([32m"deve retornar uma string vazia para string composta só por espaços"[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 51 |[39m       expect(firstName([32m"     "[39m))[33m.[39mtoBe([32m""[39m)[33m;[39m
+     [90m    |[39m                                  [31m[1m^[22m[39m
+     [90m 52 |[39m     })[33m;[39m
+     [90m 53 |[39m   })[33m;[39m
+     [90m 54 |[39m[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:51:34)
+
+  ● checkStockAvailability › quando a quantidade desejada excede o estoque › deve retornar false para laptop com quantidade 11
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+    [0m [90m 89 |[39m       [[32m"tablet"[39m[33m,[39m [35m100[39m][33m,[39m
+     [90m 90 |[39m     ])([32m"deve retornar false para %s com quantidade %i"[39m[33m,[39m (product[33m,[39m quantity) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m       expect(checkStockAvailability(product[33m,[39m quantity))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m    |[39m                                                         [31m[1m^[22m[39m
+     [90m 92 |[39m     })[33m;[39m
+     [90m 93 |[39m   })[33m;[39m
+     [90m 94 |[39m[0m
+
+      at toBe (src/utils/validacoes.test.js:91:57)
+
+  ● checkStockAvailability › quando a quantidade desejada excede o estoque › deve retornar false para smartphone com quantidade 21
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+    [0m [90m 89 |[39m       [[32m"tablet"[39m[33m,[39m [35m100[39m][33m,[39m
+     [90m 90 |[39m     ])([32m"deve retornar false para %s com quantidade %i"[39m[33m,[39m (product[33m,[39m quantity) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m       expect(checkStockAvailability(product[33m,[39m quantity))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m    |[39m                                                         [31m[1m^[22m[39m
+     [90m 92 |[39m     })[33m;[39m
+     [90m 93 |[39m   })[33m;[39m
+     [90m 94 |[39m[0m
+
+      at toBe (src/utils/validacoes.test.js:91:57)
+
+  ● checkStockAvailability › quando a quantidade desejada excede o estoque › deve retornar false para headphone com quantidade 6
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+    [0m [90m 89 |[39m       [[32m"tablet"[39m[33m,[39m [35m100[39m][33m,[39m
+     [90m 90 |[39m     ])([32m"deve retornar false para %s com quantidade %i"[39m[33m,[39m (product[33m,[39m quantity) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m       expect(checkStockAvailability(product[33m,[39m quantity))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m    |[39m                                                         [31m[1m^[22m[39m
+     [90m 92 |[39m     })[33m;[39m
+     [90m 93 |[39m   })[33m;[39m
+     [90m 94 |[39m[0m
+
+      at toBe (src/utils/validacoes.test.js:91:57)
+
+  ● checkStockAvailability › quando a quantidade desejada excede o estoque › deve retornar false para tablet com quantidade 100
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+    [0m [90m 89 |[39m       [[32m"tablet"[39m[33m,[39m [35m100[39m][33m,[39m
+     [90m 90 |[39m     ])([32m"deve retornar false para %s com quantidade %i"[39m[33m,[39m (product[33m,[39m quantity) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m       expect(checkStockAvailability(product[33m,[39m quantity))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m    |[39m                                                         [31m[1m^[22m[39m
+     [90m 92 |[39m     })[33m;[39m
+     [90m 93 |[39m   })[33m;[39m
+     [90m 94 |[39m[0m
+
+      at toBe (src/utils/validacoes.test.js:91:57)
+
+  ● checkStockAvailability › quando o produto não existe no estoque › deve retornar false para um produto não cadastrado
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+    [0m [90m 101 |[39m   describe([32m"quando o produto não existe no estoque"[39m[33m,[39m () [33m=>[39m {
+     [90m 102 |[39m     it([32m"deve retornar false para um produto não cadastrado"[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 103 |[39m       expect(checkStockAvailability([32m"televisao"[39m[33m,[39m [35m1[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m     |[39m                                                      [31m[1m^[22m[39m
+     [90m 104 |[39m     })[33m;[39m
+     [90m 105 |[39m
+     [90m 106 |[39m     it([32m"deve diferenciar maiúsculas de minúsculas no tipo do produto"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:103:54)
+
+  ● checkStockAvailability › quando o produto não existe no estoque › deve diferenciar maiúsculas de minúsculas no tipo do produto
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+    [0m [90m 105 |[39m
+     [90m 106 |[39m     it([32m"deve diferenciar maiúsculas de minúsculas no tipo do produto"[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 107 |[39m       expect(checkStockAvailability([32m"Laptop"[39m[33m,[39m [35m1[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m     |[39m                                                   [31m[1m^[22m[39m
+     [90m 108 |[39m     })[33m;[39m
+     [90m 109 |[39m
+     [90m 110 |[39m     it([32m"não deve considerar propriedades herdadas de Object como produtos"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:107:51)
+
+  ● checkStockAvailability › quando o produto não existe no estoque › não deve considerar propriedades herdadas de Object como produtos
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+    [0m [90m 109 |[39m
+     [90m 110 |[39m     it([32m"não deve considerar propriedades herdadas de Object como produtos"[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 111 |[39m       expect(checkStockAvailability([32m"toString"[39m[33m,[39m [35m1[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m     |[39m                                                     [31m[1m^[22m[39m
+     [90m 112 |[39m     })[33m;[39m
+     [90m 113 |[39m   })[33m;[39m
+     [90m 114 |[39m[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:111:53)
+
+  ● checkStockAvailability › quando a quantidade é inválida › deve retornar false para quantidade zero
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+    [0m [90m 115 |[39m   describe([32m"quando a quantidade é inválida"[39m[33m,[39m () [33m=>[39m {
+     [90m 116 |[39m     it([32m"deve retornar false para quantidade zero"[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 117 |[39m       expect(checkStockAvailability([32m"laptop"[39m[33m,[39m [35m0[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m     |[39m                                                   [31m[1m^[22m[39m
+     [90m 118 |[39m     })[33m;[39m
+     [90m 119 |[39m
+     [90m 120 |[39m     it([32m"deve retornar false para quantidade negativa"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:117:51)
+
+  ● checkStockAvailability › quando a quantidade é inválida › deve retornar false para quantidade negativa
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+    [0m [90m 119 |[39m
+     [90m 120 |[39m     it([32m"deve retornar false para quantidade negativa"[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 121 |[39m       expect(checkStockAvailability([32m"laptop"[39m[33m,[39m [33m-[39m[35m2[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m     |[39m                                                    [31m[1m^[22m[39m
+     [90m 122 |[39m     })[33m;[39m
+     [90m 123 |[39m
+     [90m 124 |[39m     it([32m"deve retornar false para quantidade não inteira"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:121:52)
+
+  ● checkStockAvailability › quando a quantidade é inválida › deve retornar false para quantidade não inteira
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+    [0m [90m 123 |[39m
+     [90m 124 |[39m     it([32m"deve retornar false para quantidade não inteira"[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 125 |[39m       expect(checkStockAvailability([32m"laptop"[39m[33m,[39m [35m1.5[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m     |[39m                                                     [31m[1m^[22m[39m
+     [90m 126 |[39m     })[33m;[39m
+     [90m 127 |[39m
+     [90m 128 |[39m     it([32m"deve retornar false quando a quantidade não é um número"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:125:53)
+
+  ● checkStockAvailability › quando a quantidade é inválida › deve retornar false quando a quantidade não é um número
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+    [0m [90m 127 |[39m
+     [90m 128 |[39m     it([32m"deve retornar false quando a quantidade não é um número"[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 129 |[39m       expect(checkStockAvailability([32m"laptop"[39m[33m,[39m [32m"2"[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m     |[39m                                                     [31m[1m^[22m[39m
+     [90m 130 |[39m       expect(checkStockAvailability([32m"laptop"[39m[33m,[39m undefined))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 131 |[39m       expect(checkStockAvailability([32m"laptop"[39m[33m,[39m [33mNaN[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 132 |[39m     })[33m;[39m[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:129:53)
+
+  ● calculateTotalPrice › quando o array possui produtos › deve calcular o total do exemplo da documentação (10*2 + 15*2 + 20*1 = 70)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 70
+    Received: 20
+
+    [0m [90m 147 |[39m         { name[33m:[39m [32m"Product 3"[39m[33m,[39m price[33m:[39m [35m20[39m[33m,[39m quantity[33m:[39m [35m1[39m }[33m,[39m
+     [90m 148 |[39m       ][33m;[39m
+    [31m[1m>[22m[39m[90m 149 |[39m       expect(calculateTotalPrice(products))[33m.[39mtoBe([35m70[39m)[33m;[39m
+     [90m     |[39m                                             [31m[1m^[22m[39m
+     [90m 150 |[39m     })[33m;[39m
+     [90m 151 |[39m
+     [90m 152 |[39m     it([32m"deve multiplicar o preço pela quantidade quando há um único produto"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:149:45)
+
+  ● calculateTotalPrice › quando o array possui produtos › deve multiplicar o preço pela quantidade quando há um único produto
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 10
+    Received: 2.5
+
+    [0m [90m 153 |[39m       expect(
+     [90m 154 |[39m         calculateTotalPrice([{ name[33m:[39m [32m"Caneta"[39m[33m,[39m price[33m:[39m [35m2.5[39m[33m,[39m quantity[33m:[39m [35m4[39m }])
+    [31m[1m>[22m[39m[90m 155 |[39m       )[33m.[39mtoBe([35m10[39m)[33m;[39m
+     [90m     |[39m         [31m[1m^[22m[39m
+     [90m 156 |[39m     })[33m;[39m
+     [90m 157 |[39m
+     [90m 158 |[39m     it([32m"deve somar todos os produtos, e não apenas o último"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:155:9)
+
+  ● calculateTotalPrice › quando o array possui produtos › deve somar todos os produtos, e não apenas o último
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 101
+    Received: 1
+
+    [0m [90m 161 |[39m         { name[33m:[39m [32m"B"[39m[33m,[39m price[33m:[39m [35m1[39m[33m,[39m quantity[33m:[39m [35m1[39m }[33m,[39m
+     [90m 162 |[39m       ][33m;[39m
+    [31m[1m>[22m[39m[90m 163 |[39m       expect(calculateTotalPrice(products))[33m.[39mtoBe([35m101[39m)[33m;[39m
+     [90m     |[39m                                             [31m[1m^[22m[39m
+     [90m 164 |[39m     })[33m;[39m
+     [90m 165 |[39m
+     [90m 166 |[39m     it([32m"deve lidar com preços decimais sem erro de arredondamento relevante"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:163:45)
+
+  ● calculateTotalPrice › quando o array possui produtos › deve lidar com preços decimais sem erro de arredondamento relevante
+
+    expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 0.3
+    Received: 0.2
+
+    Expected precision:    2
+    Expected difference: < 0.005
+    Received difference:   0.09999999999999998
+
+    [0m [90m 169 |[39m         { name[33m:[39m [32m"B"[39m[33m,[39m price[33m:[39m [35m0.2[39m[33m,[39m quantity[33m:[39m [35m1[39m }[33m,[39m
+     [90m 170 |[39m       ][33m;[39m
+    [31m[1m>[22m[39m[90m 171 |[39m       expect(calculateTotalPrice(products))[33m.[39mtoBeCloseTo([35m0.3[39m[33m,[39m [35m2[39m)[33m;[39m
+     [90m     |[39m                                             [31m[1m^[22m[39m
+     [90m 172 |[39m     })[33m;[39m
+     [90m 173 |[39m
+     [90m 174 |[39m     it([32m"deve contribuir com zero para produtos com quantidade zero"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBeCloseTo (src/utils/validacoes.test.js:171:45)
+
+  ● calculateTotalPrice › quando o array possui produtos › deve contribuir com zero para produtos com quantidade zero
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 30
+    Received: 10
+
+    [0m [90m 177 |[39m         { name[33m:[39m [32m"B"[39m[33m,[39m price[33m:[39m [35m10[39m[33m,[39m quantity[33m:[39m [35m3[39m }[33m,[39m
+     [90m 178 |[39m       ][33m;[39m
+    [31m[1m>[22m[39m[90m 179 |[39m       expect(calculateTotalPrice(products))[33m.[39mtoBe([35m30[39m)[33m;[39m
+     [90m     |[39m                                             [31m[1m^[22m[39m
+     [90m 180 |[39m     })[33m;[39m
+     [90m 181 |[39m
+     [90m 182 |[39m     it([32m"deve contribuir com zero para produtos com preço zero (brinde)"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBe (src/utils/validacoes.test.js:179:45)
+
+Test Suites: 1 failed, 1 total
+Tests:       22 failed, 19 passed, 41 total
+Snapshots:   0 total
+Time:        0.916 s, estimated 1 s
+Ran all test suites.

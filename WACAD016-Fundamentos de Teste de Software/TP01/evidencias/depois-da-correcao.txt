@@ -1,0 +1,67 @@
+PASS src/utils/validacoes.test.js
+  firstName
+    √ deve retornar sempre uma string (1 ms)
+    quando o nome possui apenas uma palavra
+      √ deve retornar o próprio nome (6 ms)
+      √ deve retornar o nome sem os espaços nas extremidades
+    quando o nome é composto por várias palavras
+      √ deve retornar apenas o primeiro nome de um nome com duas palavras
+      √ deve retornar apenas o primeiro nome de um nome com três ou mais palavras (1 ms)
+      √ não deve conter espaços no resultado (2 ms)
+      √ deve ignorar espaços no início do nome
+      √ deve tratar vários espaços seguidos entre as palavras
+      √ deve preservar acentos e caracteres especiais do primeiro nome (1 ms)
+    quando o nome é vazio
+      √ deve retornar uma string vazia para string vazia (1 ms)
+      √ deve retornar uma string vazia para string composta só por espaços (1 ms)
+  checkStockAvailability
+    √ deve retornar sempre um booleano
+    quando a quantidade desejada está disponível
+      √ deve retornar true para laptop com quantidade 1 (1 ms)
+      √ deve retornar true para smartphone com quantidade 19 (1 ms)
+      √ deve retornar true para headphone com quantidade 3
+      √ deve retornar true para tablet com quantidade 7
+      √ deve retornar true para laptop quando a quantidade é exatamente o estoque (10) (1 ms)
+      √ deve retornar true para smartphone quando a quantidade é exatamente o estoque (20)
+      √ deve retornar true para headphone quando a quantidade é exatamente o estoque (5)
+      √ deve retornar true para tablet quando a quantidade é exatamente o estoque (15)
+    quando a quantidade desejada excede o estoque
+      √ deve retornar false para laptop com quantidade 11
+      √ deve retornar false para smartphone com quantidade 21 (1 ms)
+      √ deve retornar false para headphone com quantidade 6
+      √ deve retornar false para tablet com quantidade 100
+    quando o produto está sem estoque
+      √ deve retornar false para book, que tem estoque zero (1 ms)
+    quando o produto não existe no estoque
+      √ deve retornar false para um produto não cadastrado
+      √ deve diferenciar maiúsculas de minúsculas no tipo do produto
+      √ não deve considerar propriedades herdadas de Object como produtos
+    quando a quantidade é inválida
+      √ deve retornar false para quantidade zero
+      √ deve retornar false para quantidade negativa
+      √ deve retornar false para quantidade não inteira
+      √ deve retornar false quando a quantidade não é um número (1 ms)
+  calculateTotalPrice
+    √ deve retornar sempre um número (1 ms)
+    quando o array possui produtos
+      √ deve calcular o total do exemplo da documentação (10*2 + 15*2 + 20*1 = 70)
+      √ deve multiplicar o preço pela quantidade quando há um único produto (1 ms)
+      √ deve somar todos os produtos, e não apenas o último
+      √ deve lidar com preços decimais sem erro de arredondamento relevante (1 ms)
+      √ deve contribuir com zero para produtos com quantidade zero
+      √ deve contribuir com zero para produtos com preço zero (brinde) (1 ms)
+      √ não deve alterar o array de produtos recebido (2 ms)
+    quando o array está vazio
+      √ deve retornar 0
+
+---------------|---------|----------|---------|---------|-------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------|---------|----------|---------|---------|-------------------
+All files      |     100 |      100 |     100 |     100 |                   
+ validacoes.js |     100 |      100 |     100 |     100 |                   
+---------------|---------|----------|---------|---------|-------------------
+Test Suites: 1 passed, 1 total
+Tests:       41 passed, 41 total
+Snapshots:   0 total
+Time:        1.693 s
+Ran all test suites.
