@@ -1,0 +1,25 @@
+name: Build V1
+on:
+  push:
+    paths:
+      - 'WACAD017-CICD/aula02_lab02/**'
+      - '.github/workflows/build01.yml'
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: WACAD017-CICD/aula02_lab02
+    steps:
+      - name: Get code
+        uses: actions/checkout@v4
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Test code
+        run: npm run test
+      - name: Build code
+        run: npm run build
+      - name: Deploy code
+        run: echo "Deploying..."
