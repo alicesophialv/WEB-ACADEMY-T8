@@ -5,8 +5,16 @@ on:
       - 'WACAD017-CICD/lab02/**'
       - '.github/workflows/build.yml'
 jobs:
-  first-job:
+  build-node:
     runs-on: ubuntu-latest
+    container: node:18
     steps:
-      - name: Diga oi
-        run: echo "Hello World!"
+      - run: node --version
+      - run: npm --version
+      - uses: actions/checkout@v4
+      - run: npm install
+        working-directory: WACAD017-CICD/lab02
+      - run: npm install --save moment
+        working-directory: WACAD017-CICD/lab02
+      - run: node app.js
+        working-directory: WACAD017-CICD/lab02
