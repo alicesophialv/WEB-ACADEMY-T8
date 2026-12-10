@@ -1,0 +1,12 @@
+name: Simple Local
+on:
+  push:
+    paths:
+      - 'WACAD017-CICD/lab02/**'
+      - '.github/workflows/build.yml'
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Diga oi
+        run: echo "Hello World!"
